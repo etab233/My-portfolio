@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etab Wanos — Flutter Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070f;--surface:#0d0d1c;--surface2:#13132a;--blue:#4f8ef7;--blue-dim:rgba(79,142,247,0.1);--blue-border:rgba(79,142,247,0.18);--text:#e8e8f2;--text2:#9494b8;--muted:#55556e;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(79,142,247,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,0.035) 1px,transparent 1px);background-size:64px 64px;pointer-events:none;z-index:0;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(7,7,15,0.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--blue-border);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--blue);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.82rem;font-family:'JetBrains Mono',monospace;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 2rem;}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 2rem 4rem;max-width:1060px;margin:0 auto;position:relative;z-index:1;}
+.hero-mono{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--blue);letter-spacing:0.14em;display:flex;align-items:center;gap:0.7rem;margin-bottom:1.6rem;opacity:0;animation:up 0.7s 0.1s ease forwards;}
+.hero-mono::before{content:'';width:32px;height:1px;background:var(--blue);}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(3.2rem,8.5vw,6.2rem);font-weight:800;line-height:0.95;letter-spacing:-0.04em;opacity:0;animation:up 0.7s 0.25s ease forwards;}
+.hero-h1 em{color:var(--blue);font-style:normal;}
+.hero-sub{font-family:'Syne',sans-serif;font-size:clamp(1.3rem,3.5vw,2.2rem);font-weight:500;color:var(--text2);margin-top:0.8rem;letter-spacing:-0.02em;opacity:0;animation:up 0.7s 0.4s ease forwards;}
+.hero-p{font-size:1rem;color:var(--text2);max-width:460px;line-height:1.85;margin-top:2rem;opacity:0;animation:up 0.7s 0.55s ease forwards;}
+.hero-btns{display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;opacity:0;animation:up 0.7s 0.7s ease forwards;}
+.btn-p{padding:0.75rem 1.9rem;background:var(--blue);color:#fff;border:none;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;text-decoration:none;transition:opacity 0.2s,transform 0.15s;display:inline-block;}
+.btn-p:hover{opacity:0.85;transform:translateY(-2px);}
+.btn-g{padding:0.75rem 1.9rem;background:transparent;color:var(--text);border:1px solid var(--blue-border);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;text-decoration:none;transition:border-color 0.2s,color 0.2s,transform 0.15s;display:inline-block;}
+.btn-g:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px);}
+section{padding:6rem 0;}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--blue);letter-spacing:0.14em;margin-bottom:0.6rem;}
+.sec-h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin-bottom:0.8rem;}
+.sec-line{width:44px;height:2px;background:var(--blue);border-radius:2px;margin-bottom:3rem;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-text p{color:var(--text2);font-size:1rem;line-height:1.9;margin-bottom:1.2rem;}
+.about-text strong{color:var(--text);font-weight:500;}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;}
+.stat{background:var(--surface);border:1px solid var(--blue-border);border-radius:10px;padding:1.4rem 1.2rem;transition:border-color 0.2s,transform 0.2s;}
+.stat:hover{border-color:var(--blue);transform:translateY(-2px);}
+.stat-n{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--blue);line-height:1;}
+.stat-l{font-size:0.78rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:4px;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;}
+.sk{background:var(--surface);border:1px solid var(--blue-border);border-radius:10px;padding:1.2rem 1rem;display:flex;align-items:center;gap:0.9rem;transition:border-color 0.2s,background 0.2s;}
+.sk:hover{border-color:var(--blue);background:var(--surface2);}
+.sk-ico{width:38px;height:38px;background:var(--blue-dim);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sk-name{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:600;color:var(--text);}
+.sk-sub{font-size:0.72rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px;}
+
+/* ===== PROJECTS LIST ===== */
+.projects-list{display:flex;flex-direction:column;gap:1.6rem;}
+.proj-card{background:var(--surface);border:1px solid var(--blue-border);border-radius:16px;overflow:hidden;cursor:pointer;display:grid;grid-template-columns:480px 1fr;transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s;position:relative;}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),transparent);opacity:0;transition:opacity 0.3s;z-index:2;}
+.proj-card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 24px 60px rgba(79,142,247,0.1);}
+.proj-card:hover::before{opacity:1;}
+.proj-card:nth-child(even){grid-template-columns:1fr 480px;}
+.proj-card:nth-child(even) .proj-img-wrap{order:2;}
+.proj-card:nth-child(even) .proj-info{order:1;}
+.proj-img-wrap{position:relative;overflow:hidden;min-height:280px;background:var(--surface2);}
+.proj-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s ease,filter 0.3s ease;filter:brightness(0.82);}
+.proj-card:hover .proj-img-wrap img{transform:scale(1.06);filter:brightness(0.55);}
+.no-img{width:100%;height:100%;min-height:280px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--surface2) 0%,#08081e 100%);}
+.proj-overlay{position:absolute;inset:0;background:rgba(7,7,15,0.65);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;}
+.proj-card:hover .proj-overlay{opacity:1;}
+.proj-overlay-pill{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--blue);letter-spacing:0.12em;border:1px solid rgba(79,142,247,0.35);padding:0.55rem 1.2rem;border-radius:100px;background:rgba(79,142,247,0.08);backdrop-filter:blur(4px);}
+.proj-num{position:absolute;bottom:14px;left:18px;font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;color:rgba(79,142,247,0.07);line-height:1;pointer-events:none;user-select:none;transition:color 0.3s;}
+.proj-card:hover .proj-num{color:rgba(79,142,247,0.13);}
+.proj-info{padding:2.4rem 2.8rem;display:flex;flex-direction:column;justify-content:center;gap:1rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.45rem;}
+.tag{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--blue);background:var(--blue-dim);border:1px solid rgba(79,142,247,0.2);padding:0.22rem 0.6rem;border-radius:4px;}
+.proj-name{font-family:'Syne',sans-serif;font-size:clamp(1.3rem,2.5vw,1.7rem);font-weight:800;color:var(--text);letter-spacing:-0.02em;line-height:1.15;}
+.proj-short{font-size:0.95rem;color:var(--text2);line-height:1.75;}
+.proj-arrow{display:inline-flex;align-items:center;gap:0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--blue);letter-spacing:0.06em;margin-top:0.5rem;opacity:0;transform:translateX(-8px);transition:opacity 0.25s,transform 0.25s;}
+.proj-card:hover .proj-arrow{opacity:1;transform:none;}
+
+/* ===== MODAL ===== */
+.modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(4,4,12,0.9);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity 0.3s ease;}
+.modal-backdrop.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border:1px solid var(--blue-border);border-radius:18px;max-width:820px;width:100%;max-height:90vh;overflow-y:auto;transform:translateY(24px) scale(0.97);transition:transform 0.3s ease;position:relative;}
+.modal-backdrop.open .modal{transform:none;}
+.modal-img{width:100%;aspect-ratio:16/6;object-fit:cover;border-radius:17px 17px 0 0;display:block;}
+.modal-img-ph{width:100%;aspect-ratio:16/6;border-radius:17px 17px 0 0;background:linear-gradient(135deg,var(--surface2),#08081e);display:flex;align-items:center;justify-content:center;}
+.modal-body{padding:2.2rem 2.5rem 2.8rem;}
+.modal-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.2rem;}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:1.2rem;line-height:1.1;}
+.modal-desc{font-size:0.97rem;color:var(--text2);line-height:1.9;margin-bottom:2rem;}
+.modal-links{display:flex;gap:0.8rem;flex-wrap:wrap;}
+.close-btn{position:absolute;top:1rem;right:1rem;z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(7,7,15,0.8);border:1px solid var(--blue-border);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:color 0.2s,border-color 0.2s;backdrop-filter:blur(8px);}
+.close-btn:hover{color:var(--text);border-color:var(--blue);}
+
+.contact-box{background:var(--surface);border:1px solid var(--blue-border);border-radius:18px;padding:3.5rem;text-align:center;position:relative;overflow:hidden;}
+.contact-box::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:400px;height:200px;background:radial-gradient(ellipse,rgba(79,142,247,0.09) 0%,transparent 70%);pointer-events:none;}
+.contact-h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:1rem;}
+.contact-p{color:var(--text2);font-size:1rem;max-width:380px;margin:0 auto 2rem;line-height:1.8;}
+.contact-email{font-family:'JetBrains Mono',monospace;font-size:1.05rem;color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(79,142,247,0.3);padding-bottom:2px;transition:border-color 0.2s;display:inline-block;margin-bottom:2.5rem;position:relative;z-index:1;}
+.contact-email:hover{border-color:var(--blue);}
+.socials{display:flex;justify-content:center;gap:0.8rem;flex-wrap:wrap;position:relative;z-index:1;}
+.soc{display:flex;align-items:center;gap:0.5rem;color:var(--text2);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:0.8rem;padding:0.55rem 1.1rem;border:1px solid var(--blue-border);border-radius:6px;transition:color 0.2s,border-color 0.2s;}
+.soc:hover{color:var(--blue);border-color:var(--blue);}
+footer{position:relative;z-index:1;border-top:1px solid var(--blue-border);padding:2rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.vis{opacity:1;transform:none;}
+.d1{transition-delay:0.05s}.d2{transition-delay:0.15s}.d3{transition-delay:0.25s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+@media(max-width:860px){
+  .proj-card,.proj-card:nth-child(even){grid-template-columns:1fr;}
+  .proj-card:nth-child(even) .proj-img-wrap{order:unset;}
+  .proj-card:nth-child(even) .proj-info{order:unset;}
+  .proj-img-wrap,.no-img{min-height:220px;}
+  .proj-info{padding:1.8rem;}
+}
+@media(max-width:700px){
+  nav{padding:1rem 1.2rem;}.nav-links{gap:1.2rem;}
+  #hero{padding:7rem 1.2rem 3rem;}.wrap{padding:0 1.2rem;}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .contact-box{padding:2.2rem 1.5rem;}
+  .modal-body{padding:1.5rem;}.modal-title{font-size:1.3rem;}
+  .proj-img-wrap,.no-img{min-height:180px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">EW.</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<div id="hero">
+  <p class="hero-mono">Software Engineer & Flutter Developer</p>
+  <h1 class="hero-h1">Etab<br><em>Wanos.</em></h1>
+  <p class="hero-sub">Building beautiful<br>mobile experiences.</p>
+  <p class="hero-p">I craft high-performance Flutter apps with clean architecture and pixel-perfect UIs. Passionate about problem solving and turning ideas into reality.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-p">View My Work</a>
+    <a href="#contact" class="btn-g">Get in Touch</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="reveal"><p class="sec-tag">// 01 — about me</p><h2 class="sec-h2">Who I am</h2><div class="sec-line"></div></div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I'm <strong>Etab Wanos</strong>, a Software Engineer specializing in <strong>Flutter & Dart</strong>. I love building cross-platform mobile apps that are fast, beautiful, and intuitive.</p>
+        <p>My focus is on <strong>clean, maintainable code</strong> paired with thoughtful UX design. I also enjoy competitive <strong>problem solving</strong> — it sharpens my logic and makes me a better engineer every day.</p>
+        <p>I'm actively looking for a role where I can contribute to meaningful products and grow alongside a driven team.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-n">2+</div><div class="stat-l">years of exp</div></div>
+        <div class="stat"><div class="stat-n">10+</div><div class="stat-l">apps built</div></div>
+        <div class="stat"><div class="stat-n">100%</div><div class="stat-l">cross-platform</div></div>
+        <div class="stat"><div class="stat-n">∞</div><div class="stat-l">problems solved</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="reveal"><p class="sec-tag">// 02 — skills</p><h2 class="sec-h2">What I work with</h2><div class="sec-line"></div></div>
+    <div class="skills-grid">
+      <div class="sk reveal d1"><div class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13.5 2L4 13.5H11L10.5 22L20 10.5H13L13.5 2Z" stroke="#4f8ef7" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div><div class="sk-name">Flutter</div><div class="sk-sub">UI framework</div></div></div>
+      <div class="sk reveal d2"><div class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#4f8ef7" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="#4f8ef7" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div><div class="sk-name">Dart</div><div class="sk-sub">core language</div></div></div>
+      <div class="sk reveal d3"><div class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#4f8ef7" stroke-width="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="#4f8ef7" stroke-width="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="#4f8ef7" stroke-width="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke="#4f8ef7" stroke-width="1.5"/></svg></div><div><div class="sk-name">State Management</div><div class="sk-sub">Bloc / Riverpod</div></div></div>
+      <div class="sk reveal d1"><div class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#4f8ef7" stroke-width="1.5"/><path d="M12 8V12L15 15" stroke="#4f8ef7" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><div class="sk-name">REST APIs</div><div class="sk-sub">HTTP / Dio</div></div></div>
+      <div class="sk reveal d2"><div class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="#4f8ef7" stroke-width="1.5"/><path d="M8 12h8M12 8v8" stroke="#4f8ef7" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><div class="sk-name">Firebase</div><div class="sk-sub">backend / auth</div></div></div>
+      <div class="sk reveal d3"><div class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polyline points="16 18 22 12 16 6" stroke="#4f8ef7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="8 6 2 12 8 18" stroke="#4f8ef7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="sk-name">Problem Solving</div><div class="sk-sub">DSA / algorithms</div></div></div>
+      <div class="sk reveal d1"><div class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#4f8ef7" stroke-width="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#4f8ef7" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><div class="sk-name">Git & GitHub</div><div class="sk-sub">version control</div></div></div>
+      <div class="sk reveal d2"><div class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="2" stroke="#4f8ef7" stroke-width="1.5"/><path d="M9 7h6M9 11h6M9 15h4" stroke="#4f8ef7" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><div class="sk-name">Clean Architecture</div><div class="sk-sub">MVVM / MVC</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal"><p class="sec-tag">// 03 — projects</p><h2 class="sec-h2">What I've built</h2><div class="sec-line"></div></div>
+    <div class="projects-list" id="projectsGrid"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <p class="sec-tag" style="position:relative;z-index:1;">// 04 — contact</p>
+      <h2 class="contact-h2">Let's work together</h2>
+      <p class="contact-p">Open to full-time roles and exciting projects. Drop me a message — I'll get back to you fast.</p>
+      <a href="mailto:etabmwanos@gmail.com" class="contact-email">etabmwanos@gmail.com</a>
+      <div class="socials">
+        <a href="https://github.com/etab233" target="_blank" class="soc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/etab-wanos-aba04023a/" target="_blank" class="soc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/></svg>LinkedIn</a>
+        <a href="https://t.me/etab332" target="_blank" class="soc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><p>Designed &amp; built by Etab Wanos — 2025</p></footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal">
+    <button class="close-btn" id="closeModal">&#x2715;</button>
+    <div id="modalImgWrap"></div>
+    <div class="modal-body">
+      <div class="modal-tags" id="modalTags"></div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-links" id="modalLinks"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects = [
+  {
+    name: "Restaurants System with delivery",
+    short: "A Flutter Restaurant App with Firebase, Riverpod & REST API integration.",
+    description: "Restaurant Discovery App — A mobile application built with Flutter that helps users easily discover and explore restaurants in one place. The app provides a clean interface to browse restaurants, view details, and access real-time data through API integration. It targets users looking for quick and convenient food options, especially students and busy individuals. The project demonstrates skills in Flutter development, RESTful API integration, and state management (Riverpod/Provider). One of the key challenges was handling asynchronous data and ensuring smooth UI updates while maintaining a scalable and clean architecture.",
+    image: "",
+    tags: ["Flutter","Dart","Firebase","Riverpod","Flutter Map","REST API"],
+    github: "https://github.com/etab233/restaurant_system",
+    live: ""
+  },
+  {
+    name: "foodX",
+    short: "A smart nutrition tracking app featuring food search, barcode scanning, and real-time nutritional analysis.",
+    description: "Nutrition Analysis App — A Flutter app that helps users analyze food by searching meals or scanning barcodes to get detailed nutritional insights (calories, macros, ingredients) using APIs like Edamam and Open Food Facts. It also provides smart meal suggestions and a simple dashboard, demonstrating skills in API integration, real-time data handling, and clean UI design.",
+    image: "https://i.postimg.cc/0y1DMfbW/nutrition-doctor.png",
+    tags: ["Flutter","REST API","Riverpod","OpenFoodFact API","Edamam API","Barcode Scanner"],
+    github: "https://github.com/etab233/Foodix-Scan.-Analyze.-Eat-Smart.",
+    live: ""
+  },
+  {
+    name: "University Services",
+    short: "A Flutter mobile app that centralizes university services for students and administration.",
+    description: "University Services App — A Flutter-based mobile application designed to streamline university services by allowing students to browse announcements, submit complaints, and send requests through a simple and organized interface. The app improves communication between students and administration in one centralized platform. It demonstrates skills in Flutter development, API integration, and state management, with a focus on building real-world, user-centered solutions for academic environments.",
+    image: "",
+    tags: ["Flutter","Dart","REST API"],
+    github: "https://github.com/etab233/university-services-app",
+    live: ""
+  },
+  {
+    name: "My Notes",
+    short: "A clean offline notes app — create, edit, and manage notes stored locally on device.",
+    description: "Notes App — A simple Flutter application that allows users to create, edit, and delete notes with offline storage using Sqflite, providing a fast and lightweight way to organize personal information without needing an internet connection.",
+    image: "",
+    tags: ["Flutter","Dart","Sqflite"],
+    github: "https://github.com/etab233/notes-app",
+    live: ""
+  }
+];
+
+const grid = document.getElementById('projectsGrid');
+projects.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'proj-card reveal';
+  const imgHTML = p.image
+    ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
+    : `<div class="no-img"><svg width="52" height="52" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#4f8ef7" stroke-width="0.8" stroke-dasharray="3 2"/><circle cx="8.5" cy="8.5" r="1.5" stroke="#4f8ef7" stroke-width="0.8"/><path d="M21 15l-5-5L5 21" stroke="#4f8ef7" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  card.innerHTML = `
+    <div class="proj-img-wrap">
+      ${imgHTML}
+      <span class="proj-num">0${i+1}</span>
+      <div class="proj-overlay"><span class="proj-overlay-pill">View Details →</span></div>
+    </div>
+    <div class="proj-info">
+      <div class="proj-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="proj-name">${p.name}</div>
+      <p class="proj-short">${p.short}</p>
+      <span class="proj-arrow">Click to read more →</span>
+    </div>`;
+  card.addEventListener('click', () => openModal(p));
+  grid.appendChild(card);
+});
+
+const backdrop = document.getElementById('modalBackdrop');
+const closeBtn = document.getElementById('closeModal');
+
+function openModal(p) {
+  document.getElementById('modalImgWrap').innerHTML = p.image
+    ? `<img class="modal-img" src="${p.image}" alt="${p.name}">`
+    : `<div class="modal-img-ph"><svg width="60" height="60" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#4f8ef7" stroke-width="0.8" stroke-dasharray="3 2"/><circle cx="8.5" cy="8.5" r="1.5" stroke="#4f8ef7" stroke-width="0.8"/><path d="M21 15l-5-5L5 21" stroke="#4f8ef7" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  document.getElementById('modalTags').innerHTML = p.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('modalTitle').textContent = p.name;
+  document.getElementById('modalDesc').textContent = p.description;
+  let links = '';
+  if(p.github) links += `<a href="${p.github}" target="_blank" class="btn-p" style="font-size:0.85rem;padding:0.6rem 1.4rem;">GitHub →</a>`;
+  if(p.live)   links += `<a href="${p.live}" target="_blank" class="btn-g" style="font-size:0.85rem;padding:0.6rem 1.4rem;">Live Demo →</a>`;
+  document.getElementById('modalLinks').innerHTML = links;
+  backdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() { backdrop.classList.remove('open'); document.body.style.overflow = ''; }
+closeBtn.addEventListener('click', closeModal);
+backdrop.addEventListener('click', e => { if(e.target===backdrop) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); observer.unobserve(e.target); } });
+}, {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
